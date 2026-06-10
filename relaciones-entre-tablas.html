@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://stahe.github.io/es-sql-firebird-janv-2006/relaciones-entre-tablas.html">
       
       
-        <link rel="prev" href="expresiones-sql.html">
+        <link rel="prev" href="las-expresiones-del-lenguaje-sql.html">
       
       
-        <link rel="next" href="sql-avanzado.html">
+        <link rel="next" href="profundizacion-en-el-lenguaje-sql.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="expresiones-sql.html" class="md-nav__link">
+      <a href="las-expresiones-del-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Expresiones SQL
+    4. Las expresiones del lenguaje SQL
   
 
     
@@ -471,10 +473,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#51-claves-externas" class="md-nav__link">
+  <a href="#51-las-claves-externas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1. Claves externas
+        5.1. Las claves externas
       
     </span>
   </a>
@@ -507,14 +509,14 @@
   
   
     <li class="md-nav__item">
-      <a href="sql-avanzado.html" class="md-nav__link">
+      <a href="profundizacion-en-el-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. SQL avanzado
+    6. Profundización en el lenguaje SQL
   
 
     
@@ -534,14 +536,14 @@
   
   
     <li class="md-nav__item">
-      <a href="gestion-del-acceso-simultaneo-a-los-datos.html" class="md-nav__link">
+      <a href="gestion-del-acceso-concurrente-a-los-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Gestión del acceso simultáneo a los datos
+    7. Gestión del acceso concurrente a los datos
   
 
     
@@ -561,14 +563,14 @@
   
   
     <li class="md-nav__item">
-      <a href="instalacion-y-uso-de-un-controlador-odbc-para-firebird.html" class="md-nav__link">
+      <a href="instalar-y-utilizar-un-controlador-odbc-para-firebird.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Instalación y uso de un controlador ODBC para [Firebird]
+    8. Instalar y utilizar un controlador ODBC para [Firebird]
   
 
     
@@ -599,40 +601,40 @@
 
 
 <h1 id="5-relaciones-entre-tablas">5. <span style="color: #365f91">Relaciones entre tablas</span></h1>
-<h2 id="51-claves-externas">5.1. <span style="color: #4f81bd">Claves externas</span></h2>
-<p>Una base de datos relacional es un conjunto de tablas vinculadas entre sí por relaciones. Tomemos un ejemplo inspirado en la tabla [BIBLIO] anterior, que tenía la siguiente estructura:</p>
-<p><img src="images/100000000000014D0000008AB26B6EA2.png" width="266" height="110" style="width:7.049cm;height:2.921cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014D0000008AB26B6EA2.png" /></p>
-<p>Un ejemplo del contenido era el siguiente:</p>
+<h2 id="51-las-claves-externas">5.1. <span style="color: #4f81bd">Las claves externas</span></h2>
+<p>Una base de datos relacional es un conjunto de tablas relacionadas entre sí mediante relaciones. Tomemos un ejemplo inspirado en la tabla [BIBLIO] anterior, cuya estructura era la siguiente:</p>
+<p><img src="images/100000000000014D0000008AB26B6EA2.png" width="266" height="110" style="width:7.049cm;height:2.917cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014D0000008AB26B6EA2.png" /></p>
+<p>Un ejemplo de contenido era el siguiente:</p>
 <p><img src="images/1000000000000200000000AAB5E71811.png" width="410" height="136" style="width:10.839cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AAB5E71811.png" /></p>
-<p>Es posible que desee obtener información sobre los distintos autores de estas obras, como su <em>nombre</em> y <em>apellidos</em>, <em>fecha de nacimiento</em> y <em>nacionalidad</em>. Creemos una tabla de este tipo. Haga clic con el botón derecho del ratón en [DBBIBLIO / Tablas] y seleccione la opción [Nueva tabla]:</p>
-<p><img src="images/10000000000001500000018E88305495.png" width="269" height="318" style="width:7.108cm;height:8.421cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001500000018E88305495.png" /></p>
-<p>Ahora creemos la siguiente tabla [AUTHORS]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000008C0000006539F73B1A.png" width="112" height="81" style="display:inline-block; margin:4px;width:2.958cm;height:2.134cm;" class="odt-zoomable" data-zoom-src="images/100000000000008C0000006539F73B1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000145000000673D89D830.png" width="260" height="82" style="display:inline-block; margin:4px;width:6.877cm;height:2.178cm;" class="odt-zoomable" data-zoom-src="images/1000000000000145000000673D89D830.png" /></td></tr></table>
+<p>Podríamos querer información sobre los diferentes autores de estas obras, por ejemplo, su <em>nom</em> y <em>prénom</em>, su <em>fecha de nacimiento</em>, su <em>nationalité</em>. Creemos una tabla de este tipo. Hagamos clic con el botón derecho en [DBBIBLIO / Tables] y luego seleccionemos option [New Table]:</p>
+<p><img src="images/10000000000001500000018E88305495.png" width="269" height="318" style="width:7.108cm;height:8.419cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001500000018E88305495.png" /></p>
+<p>Ahora construyamos la siguiente tabla [AUTEURS]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008C0000006539F73B1A.png" width="112" height="81" style="display:inline-block; margin:4px;width:2.958cm;height:2.138cm;" class="odt-zoomable" data-zoom-src="images/100000000000008C0000006539F73B1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000145000000673D89D830.png" width="260" height="82" style="display:inline-block; margin:4px;width:6.877cm;height:2.178cm;" class="odt-zoomable" data-zoom-src="images/1000000000000145000000673D89D830.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>id
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">clave primaria de la tabla: se utiliza para identificar de forma única una fila</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apellido
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">clave primaria de la tabla: sirve para identificar una fila de forma única</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nom
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">apellido del autor</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>nombre
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre del autor</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>prénom
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">nombre del autor, si procede</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fecha de nacimiento
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre del autor, si lo tiene</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>date_naissance
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">fecha de nacimiento</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nacionalidad
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">su fecha de nacimiento</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nationalite
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">país de origen</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">su país de origen</div></td></tr></table>
 
-<p>El contenido de la tabla [AUTHORS] podría ser el siguiente:</p>
-<p><img src="images/10000000000001770000009CA8D7412F.png" width="300" height="125" style="width:7.938cm;height:3.302cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001770000009CA8D7412F.png" /></p>
+<p>El contenido de la tabla [AUTEURS] podría ser el siguiente:</p>
+<p><img src="images/10000000000001770000009CA8D7412F.png" width="300" height="125" style="width:7.938cm;height:3.298cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001770000009CA8D7412F.png" /></p>
 <p>Volvamos a la tabla [BIBLIO] y a su contenido:</p>
 <p><img src="images/1000000000000200000000AAB5E71811.png" width="410" height="136" style="width:10.839cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AAB5E71811.png" /></p>
-<p>En la columna [AUTHOR] de la tabla, ya no es necesario introducir el nombre del autor. En su lugar, es preferible introducir el número de identificación que se le ha asignado en la tabla [AUTHORS]. Creemos una nueva tabla llamada [BOOKS]. Para crearla, utilizaremos el script [biblio.sql] creado en la sección<a href="#bibliosql"><u><span style="color: #0563c1"> 3.14.</span></u></a> Ejecutamos este script utilizando la herramienta [Script Executive, Ctrl-F12]:</p>
-<p><img src="images/10000000000001CE000000C03DB2BA7D.png" width="370" height="154" style="width:9.779cm;height:4.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CE000000C03DB2BA7D.png" /></p>
-<p>Modificamos el script para crear la tabla BIBLIO y adaptarlo a la tabla BOOKS:</p>
+<p>En la columna [AUTEUR] de la tabla, ya no es necesario indicar el nombre del autor. Es preferible indicar el número (id) que tiene en la tabla [AUTEURS]. Creemos, pues, una nueva tabla llamada [LIVRES]. Para crearla, utilizaremos el script [biblio.sql] creado en el apartado<a href="introduccion-al-lenguaje-sql.html#bibliosql"><u><span style="color: #0563c1"> 3.14.</span></u></a> Cargamos este script con la herramienta [Script Executive, Ctrl-F12]:</p>
+<p><img src="images/10000000000001CE000000C03DB2BA7D.png" width="370" height="153" style="width:9.779cm;height:4.059cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CE000000C03DB2BA7D.png" /></p>
+<p>Modificamos el script de creación de la tabla BIBLIO para adaptarlo al de la tabla LIVRES:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
@@ -705,118 +707,118 @@
 <a id="__codelineno-5-35" name="__codelineno-5-35"></a>
 <a id="__codelineno-5-36" name="__codelineno-5-36"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_LIVRES</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">);</span>
 </code></pre></div></td></tr></table></div>
-<p>Solo comentaremos los cambios:</p>
+<p>Solo comentamos los cambios:</p>
 <ul>
-  <li>línea 4: la columna [AUTHOR] de la tabla pasa a ser un entero. Este número hace referencia a uno de los autores de la tabla [AUTHORS] creada anteriormente.
+  <li>línea 4: la columna [AUTEUR] de la tabla pasa a ser un número entero. Este número hace referencia a uno de los autores de la tabla [AUTEURS] creada anteriormente.
   </li>
-  <li>Líneas 11-19: los nombres de los autores se han sustituido por sus ID de autor.
+  <li>líneas 11-19: los nombres de los autores se han sustituido por sus números de autor.
   </li>
-  <li>línea 29: se ha cambiado el nombre de la restricción. Antes se llamaba [UNQ1_BIBLIO]. Ahora se llama [UNQ1_LIVRES]. Este nombre puede ser cualquiera. Sin embargo, es preferible que sea significativo. En este caso, no se ha hecho este esfuerzo. Las restricciones en diferentes campos y diferentes tablas dentro de una base de datos deben distinguirse mediante nombres diferentes. Recordemos que la restricción de la línea 29 exige que un título sea único dentro de la tabla.
+  <li>línea 29: se ha cambiado el nombre de la restricción. Antes se llamaba [ UNQ1_BIBLIO ]. Ahora se llama [ UNQ1_LIVRES ]. Este nombre puede ser cualquiera. Sin embargo, es preferible que tenga sentido. En este caso no se ha hecho ese esfuerzo. Las restricciones sobre los diferentes campos y las diferentes tablas de una base de datos deben diferenciarse mediante nombres distintos. Recordemos que la restricción de la línea 29 exige que un título sea único en la tabla.
   </li>
-  <li>Línea 36: Cambia el nombre de la restricción sobre la clave principal ID.
+  <li>Línea 36: cambio del nombre de la restricción sobre la clave primaria ID.
   </li>
 </ul>
 
-<p>Ejecutemos este script. Si se ejecuta correctamente, obtendremos la siguiente tabla [BOOKS] nueva:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000008500000076777FB9B3.png" width="107" height="95" style="display:inline-block; margin:4px;width:2.819cm;height:2.501cm;" class="odt-zoomable" data-zoom-src="images/100000000000008500000076777FB9B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001E5000000ABADDE5D06.png" width="388" height="137" style="display:inline-block; margin:4px;width:10.268cm;height:3.62cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000000ABADDE5D06.png" /></td></tr></table>
+<p>Ejecutemos este script. Si se ejecuta correctamente, obtendremos la siguiente tabla nueva [LIVRES]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008500000076777FB9B3.png" width="107" height="94" style="display:inline-block; margin:4px;width:2.819cm;height:2.498cm;" class="odt-zoomable" data-zoom-src="images/100000000000008500000076777FB9B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000000ABADDE5D06.png" width="388" height="137" style="display:inline-block; margin:4px;width:10.268cm;height:3.618cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000000ABADDE5D06.png" /></td></tr></table>
 
-<p>Uno podría preguntarse si al final hemos ganado algo. De hecho, la tabla [BOOKS] muestra los números de los autores en lugar de sus nombres. Dado que hay miles de autores, vincular un libro con su autor parece difícil. Afortunadamente, SQL está aquí para ayudarnos. Nos permite consultar varias tablas al mismo tiempo. Para este ejemplo, presentamos la consulta SQL que nos permite recuperar los títulos de los libros de la biblioteca, junto con la información de sus autores. Usemos el editor de SQL (F12) para ejecutar la siguiente instrucción SQL:</p>
+<p>Cabe preguntarse si, al final, hemos salido ganando con el cambio. De hecho, la tabla [LIVRES] muestra números de autor en lugar de sus nombres. Como hay miles de autores, parece difícil establecer la relación entre un libro y su autor. Afortunadamente, el lenguaje SQL está ahí para ayudarnos. Nos permite consultar varias tablas al mismo tiempo. A modo de ejemplo, presentamos la consulta SQL, que nos permite obtener los títulos de los libros de la biblioteca, asociados a la información de sus autores. Utilicemos el editor SQL (F12) para emitir la orden SQL siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">LIVRES</span><span class="p">.</span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">nom</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">prenom</span><span class="p">,</span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">date_naissance</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">AUTEURS</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">LIVRES</span><span class="p">.</span><span class="n">AUTEUR</span><span class="o">=</span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">ID</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">nom</span><span class="w"> </span><span class="k">asc</span>
 </code></pre></div>
-<p>Es demasiado pronto para explicar esta consulta SQL. Volveremos sobre ella en breve. El resultado de esta consulta es el siguiente:</p>
-<p><img src="images/1000000000000164000000AA7F9D92F7.png" width="285" height="136" style="width:7.539cm;height:3.6cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000164000000AA7F9D92F7.png" /></p>
-<p>Cada libro se ha emparejado correctamente con su autor y la información asociada.</p>
+<p>Es demasiado pronto para explicar esta orden SQL. Volveremos sobre ella próximamente. El resultado de esta consulta es el siguiente:</p>
+<p><img src="images/1000000000000164000000AA7F9D92F7.png" width="285" height="136" style="width:7.539cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000164000000AA7F9D92F7.png" /></p>
+<p>Cada libro se ha asociado correctamente con su autor y con la información relacionada con él.</p>
 <p>Resumamos lo que acabamos de hacer:</p>
 <ul>
-  <li>tenemos dos tablas que contienen diferentes tipos de información:
+  <li>tenemos dos tablas que recopilan información de diferente naturaleza:
     <ul>
-      <li>la tabla AUTHORS contiene información sobre los autores
+      <li>la tabla AUTEURS recopila información sobre los autores
       </li>
-      <li>la tabla BOOKS contiene información sobre los libros adquiridos por la biblioteca
+      <li>la tabla LIVRES recopila información sobre los libros adquiridos por la biblioteca
       </li>
     </ul>
   </li>
-  <li>estas tablas están vinculadas entre sí. Un libro debe tener un autor. Incluso puede tener varios. Este caso no se ha tenido en cuenta aquí. El campo [AUTHOR] de la tabla [BOOKS] hace referencia a una fila de la tabla [AUTHORS]. A esto se le llama <b>relación</b>.
+  <li>estas tablas están relacionadas entre sí. Un libro tiene necesariamente un autor. Incluso puede tener varios. Este caso no se ha tenido en cuenta aquí. La columna [AUTEUR] de la tabla [LIVRES] hace referencia a una fila de la tabla [AUTEURS]. A esto se le llama una <b>relación</b>.
   </li>
 </ul>
 
-<p>La relación entre la tabla [LIBROS] y la tabla [AUTORES] es, en realidad, un tipo de restricción: una fila de la tabla [LIBROS] debe tener siempre un ID de autor que exista en la tabla [AUTORES]. Si una fila de [LIBROS] tuviera un ID de autor que no existiera en la tabla [AUTORES], nos encontraríamos en una situación anómala en la que no podríamos encontrar al autor de un libro.</p>
-<p>El SGBD es capaz de garantizar que esta restricción se cumpla siempre. Para ello, añadiremos una restricción a la tabla [LIBROS]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000009E000000EA2C064F16.png" width="126" height="187" style="display:inline-block; margin:4px;width:3.339cm;height:4.944cm;" class="odt-zoomable" data-zoom-src="images/100000000000009E000000EA2C064F16.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000AD0000009065CA70B9.png" width="138" height="115" style="display:inline-block; margin:4px;width:3.658cm;height:3.044cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AD0000009065CA70B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE000000EB317A31FD.png" width="203" height="188" style="display:inline-block; margin:4px;width:5.378cm;height:4.976cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000000EB317A31FD.png" /></td></tr></table>
+<p>La relación que vincula la tabla [LIVRES] con la tabla [AUTEURS] es, de hecho, una forma de restricción: una fila de la tabla [LIVRES] siempre debe tener un número de autor que exista en la tabla [AUTEURS]. Si una fila de [LIVRES] tuviera un número de autor que no existiera en la tabla [AUTEURS], nos encontraríamos en una situación anómala en la que no podríamos localizar al autor de un libro.</p>
+<p>La tabla SGBD es capaz de verificar que esta restricción se cumple en todo momento. Para ello, vamos a añadir una restricción a la tabla [LIVRES]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000009E000000EA2C064F16.png" width="126" height="187" style="display:inline-block; margin:4px;width:3.339cm;height:4.948cm;" class="odt-zoomable" data-zoom-src="images/100000000000009E000000EA2C064F16.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000AD0000009065CA70B9.png" width="138" height="115" style="display:inline-block; margin:4px;width:3.658cm;height:3.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AD0000009065CA70B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE000000EB317A31FD.png" width="203" height="188" style="display:inline-block; margin:4px;width:5.378cm;height:4.969cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000000EB317A31FD.png" /></td></tr></table>
 
-<p>El enlace que conecta la columna [AUTHOR] de la tabla [BOOKS] con el campo [ID] de la tabla [AUTHORS] se denomina relación <strong>de clave externa</strong>. El campo [AUTHOR] de la tabla [BOOKS] se denomina «clave externa» en el asistente anterior. Definir una clave externa significa que el valor de una columna [c1] en una tabla [T1] debe existir en la columna [c2] de la tabla [T2]. La columna [c1] se denomina «clave externa» de la tabla T1 en la columna [c2] de la tabla [T2]. La columna [c2] suele ser la clave principal de la tabla [T2], pero esto no es obligatorio.</p>
-<p>Definimos la clave externa [AUTHOR] de la tabla [BOOKS] en el campo [ID] de la tabla [AUTHORS] de la siguiente manera:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003F9000000C501ADE2AD.png" width="509" height="98" style="display:inline-block; margin:4px;width:13.455cm;height:2.605cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F9000000C501ADE2AD.png" /></td></tr></table>
+<p>El enlace que une la entrada [AUTEUR] de la tabla [LIVRES] con el campo [ID] de la tabla [AUTEURS] se denomina enlace de <strong>clave externa</strong>. El campo [AUTEUR] de la tabla [LIVRES] se denomina «clave externa» o «foreign key» en el asistente anterior. Definir una clave externa significa que el valor de una columna [c1] de una tabla [T1] debe existir en la columna [c2] de la tabla [T2]. La columna [c1] se denomina «clave externa» de la tabla T1 sobre la columna [c2] de la tabla [T2]. La columna [c2] suele ser la clave primaria de la tabla [T2], pero no es obligatorio.</p>
+<p>Definimos la clave externa [AUTEUR] de la tabla [LIVRES] sobre el campo [ID] de la tabla [AUTEURS] de la siguiente manera:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003F9000000C501ADE2AD.png" width="509" height="99" style="display:inline-block; margin:4px;width:13.455cm;height:2.607cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F9000000C501ADE2AD.png" /></td></tr></table>
 
 <ol>
   <li>nombre de la restricción: libre
   </li>
-  <li>columna «clave externa», en este caso la columna [AUTHOR] de la tabla [BOOKS]
+  <li>columna «clave externa», en este caso la columna [AUTEUR] de la tabla [LIVRES]
   </li>
-  <li>tabla a la que hace referencia la clave externa. En este caso, la columna [AUTHOR] de la tabla [BOOKS] debe tener un valor en la columna [ID] de la tabla [AUTHORS]. Por lo tanto, la tabla [AUTHORS] es la tabla de referencia.
+  <li>tabla a la que hace referencia la clave externa. En este caso, la columna [AUTEUR] de la tabla [LIVRES] debe tener un valor en la columna [ID] de la tabla [AUTEURS]. Por lo tanto, se hace referencia a la tabla [AUTEURS].
   </li>
-  <li>Columna a la que hace referencia la clave externa. En este caso, la columna [ID] de la tabla [AUTHORS].
+  <li>Columna a la que hace referencia la clave externa. En este caso, la columna [ID] de la tabla [AUTEURS].
   </li>
 </ol>
 
 <p>Validamos esta restricción:</p>
-<p><img src="images/10000000000001E900000095302F1B8B.png" width="391" height="119" style="width:10.349cm;height:3.154cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E900000095302F1B8B.png" /></p>
+<p><img src="images/10000000000001E900000095302F1B8B.png" width="391" height="119" style="width:10.349cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E900000095302F1B8B.png" /></p>
 <p>Si todo va bien, se acepta:</p>
-<p><img src="images/10000000000001EE0000010B27B969F6.png" width="395" height="214" style="width:10.458cm;height:5.652cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EE0000010B27B969F6.png" /></p>
-<p>¿Cuál es la consecuencia de esta nueva restricción de clave externa? Utilizando el editor SQL (F12), intentemos insertar una fila en la tabla BOOKS con un ID de autor que no existe:</p>
-<p><img src="images/10000000000001E2000000C16CA79B35.png" width="385" height="154" style="width:10.199cm;height:4.083cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E2000000C16CA79B35.png" /></p>
-<p>La operación [INSERT] anterior intentó insertar un libro con un ID de autor inexistente (100). La ejecución de la consulta falló. El mensaje de error asociado indica que se produjo una violación de la restricción de clave externa «FK_BOOKS_AUTHORS». Esta es la que acabamos de definir.</p>
+<p><img src="images/10000000000001EE0000010B27B969F6.png" width="395" height="213" style="width:10.458cm;height:5.648cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EE0000010B27B969F6.png" /></p>
+<p>¿Cuál es la consecuencia de esta nueva restricción de clave externa? Con el editor SQL (F12), intentemos insertar una fila en la tabla LIVRES con un número de autor inexistente:</p>
+<p><img src="images/10000000000001E2000000C16CA79B35.png" width="385" height="155" style="width:10.199cm;height:4.089cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E2000000C16CA79B35.png" /></p>
+<p>La operación [INSERT] anterior intentó insertar un libro con un número de autor (100) inexistente. La ejecución de la consulta falló. El mensaje de error asociado indica que se ha producido una violación de la restricción de clave externa «FK_LIVRES_AUTEURS». Es la que acabamos de definir.</p>
 <h2 id="52-operaciones-de-union-entre-dos-tablas">5.2. <span style="color: #4f81bd">Operaciones de unión entre dos tablas</span></h2>
-<p>Sin salir de la base de datos [DBBIBLIO] (o cualquier otra base de datos), creemos dos tablas de prueba llamadas TA y TB y definámoslas de la siguiente manera:</p>
+<p>Siempre en la base [DBBIBLIO] (o en cualquier otra base, da igual), creemos dos tablas de prueba llamadas TA y TB y definidas de la siguiente manera:</p>
 <p><strong>Tabla TA</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012E00000034EE43AFB1.png" width="241" height="42" style="display:inline-block; margin:4px;width:6.389cm;height:1.101cm;" class="odt-zoomable" data-zoom-src="images/100000000000012E00000034EE43AFB1.png" /><div style="margin:0 0 0.5em 0">- ID: clave primaria de la tabla TA</div><div style="margin:0 0 0.5em 0">- DATA: datos arbitrarios</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000005600000046ADC07D03.png" width="69" height="56" style="display:inline-block; margin:4px;width:1.819cm;height:1.482cm;" class="odt-zoomable" data-zoom-src="images/100000000000005600000046ADC07D03.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012E00000034EE43AFB1.png" width="241" height="42" style="display:inline-block; margin:4px;width:6.389cm;height:1.099cm;" class="odt-zoomable" data-zoom-src="images/100000000000012E00000034EE43AFB1.png" /><div style="margin:0 0 0.5em 0">- ID: clave primaria de la tabla TA</div><div style="margin:0 0 0.5em 0">- DATA: cualquier dato</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000005600000046ADC07D03.png" width="69" height="56" style="display:inline-block; margin:4px;width:1.819cm;height:1.478cm;" class="odt-zoomable" data-zoom-src="images/100000000000005600000046ADC07D03.png" /></td></tr></table>
 
 <p><strong>Tabla TB</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000014000000045D0BD93DD.png" width="256" height="55" style="display:inline-block; margin:4px;width:6.768cm;height:1.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000014000000045D0BD93DD.png" /><div style="margin:0 0 0.5em 0">- ID: clave primaria de la tabla TB</div><div style="margin:0 0 0.5em 0">- IDTA: clave externa de la tabla TB que hace referencia a la columna ID de la tabla TA. Por lo tanto, un valor de la columna IDTA de la tabla TA debe existir en la columna ID de la tabla TA</div><div style="margin:0 0 0.5em 0">- VALUE: cualquier dato</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000A000000045234CFE2D.png" width="128" height="55" style="display:inline-block; margin:4px;width:3.388cm;height:1.461cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A000000045234CFE2D.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014000000045D0BD93DD.png" width="256" height="55" style="display:inline-block; margin:4px;width:6.768cm;height:1.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000014000000045D0BD93DD.png" /><div style="margin:0 0 0.5em 0">- ID: clave primaria de la tabla TB</div><div style="margin:0 0 0.5em 0">- IDTA: clave externa de la tabla TB que hace referencia a la columna ID de la tabla TA. Por lo tanto, un valor de la columna IDTA de la tabla TA debe existir en la columna ID de la tabla TA</div><div style="margin:0 0 0.5em 0">- VALEUR: cualquier dato</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000A000000045234CFE2D.png" width="128" height="55" style="display:inline-block; margin:4px;width:3.388cm;height:1.459cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A000000045234CFE2D.png" /></td></tr></table>
 
-<p>En el editor SQL (F12), ejecutaremos sentencias SQL que utilicen simultáneamente las tablas TA y TB.</p>
+<p>En el editor SQL (F12), vamos a emitir órdenes SQL que utilizan simultáneamente las dos tablas TA y TB.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">TA</span><span class="p">,</span><span class="w">  </span><span class="n">TB</span>
 </code></pre></div>
 <p><img src="images/10000000000000F2000000ADA94486D3.png" width="193" height="138" style="width:5.119cm;height:3.658cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F2000000ADA94486D3.png" /></p>
-<p>La instrucción SQL utiliza la palabra clave FROM para hacer referencia a las tablas TA y TB. La operación FROM TA, TB provocará la creación de una nueva tabla temporal, en la que cada fila de la tabla TA se unirá con cada fila de la tabla TB. Por lo tanto, si la tabla TA tiene NA filas y la tabla TB tiene NB filas, la tabla resultante tendrá NA x NB filas. Esto se muestra en la captura de pantalla anterior. Además, cada fila contiene las columnas de ambas tablas. Las columnas especificadas en el orden [SELECT <em>col1</em>, <em>col2</em>, ... FROM ...] indican cuáles se deben incluir. Aquí, la palabra clave * indica que se solicitan todas las columnas de la tabla resultante. La tabla resultante de la instrucción SQL anterior se denomina a veces <strong>producto cartesiano</strong> de las tablas TA y TB.</p>
-<p>Arriba, cada fila de la tabla TA se ha asociado con cada fila de la tabla TB. Por lo general, queremos asociar una fila de TB con una fila de TA que tenga <strong>una relación</strong> con ella. Esta relación suele adoptar la forma de una restricción de clave externa. Este es el caso aquí. A una fila de la tabla TA, podemos asociar las filas de la tabla TB que satisfagan la relación TB.IDTA=TA.ID. Hay varias formas de consultar esto:</p>
+<p>La orden SQL utiliza, tras la palabra clave FROM, las dos tablas TA y TB. La operación FROM TA, TB provocará la creación temporal de una nueva tabla en la que cada fila de la tabla TA se asociará a cada una de las filas de la tabla TB. Así, si la tabla TA tiene NA filas y la tabla TB tiene NB filas, la tabla resultante tendrá NA x NB filas. Esto es lo que muestra la captura de pantalla anterior. Además, cada fila contiene las columnas de ambas tablas. Las columnas <em>coli</em> especificadas en la orden [SELECT col1, col2, ... FROM ...] indican cuáles deben conservarse. Aquí, la palabra clave * indica que se solicitan todas las columnas de la tabla resultante. A veces se dice que la tabla resultante de la orden SQL anterior es el <strong>producto cartesiano</strong> de las tablas TA y TB.</p>
+<p>En el ejemplo anterior, cada fila de la tabla TA se ha asociado a cada fila de la tabla TB. En general, se desea asociar a una fila de TA las filas de TB que tienen <strong>una relación</strong> con ella. Esta relación suele adoptar la forma de una restricción de clave externa. Este es el caso aquí. A una fila de la tabla TA se le pueden asociar las filas de la tabla TB que cumplen la relación TB.IDTA=TA.ID. Hay varias formas de solicitar esto:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span>
 </code></pre></div>
-<p>La instrucción SQL anterior es similar a la anterior, con dos diferencias:</p>
+<p>La orden SQL anterior es análoga a la anterior, con dos diferencias:</p>
 <ul>
-  <li>las filas resultantes del producto cartesiano TA x TB se filtran mediante una cláusula WHERE que asocia a una fila de la tabla TA únicamente aquellas filas de la tabla TB que satisfacen la relación TB.IDTA=TA.ID
+  <li>las filas resultantes del producto cartesiano TA x TB se filtran mediante una cláusula WHERE que  asocia a una fila de la tabla TA, las únicas filas de la tabla TB que verifican la relación TB.IDTA=TA.ID
   </li>
-  <li>solo se solicitan determinadas columnas utilizando la sintaxis [T.col], donde T es el nombre de una tabla y col es el nombre de una columna de esa tabla. Esta sintaxis resuelve cualquier ambigüedad que pudiera surgir si dos tablas tuvieran columnas con el mismo nombre. Cuando no existe esta ambigüedad, se puede utilizar la sintaxis [col] sin especificar la tabla de esa columna.
+  <li>solo se solicitan determinadas columnas con la sintaxis [T.col], donde T es el nombre de una tabla y col el nombre de una columna de dicha tabla. Esta sintaxis permite eliminar la ambigüedad que podría surgir si dos tablas tuvieran columnas con el mismo nombre. Cuando no existe esta ambigüedad, se puede utilizar la sintaxis [col] sin especificar la tabla de dicha columna.
   </li>
 </ul>
 
-<p>El resultado es el siguiente:</p>
-<p><img src="images/10000000000000CA000000467C36DE6B.png" width="162" height="56" style="width:4.277cm;height:1.482cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA000000467C36DE6B.png" /></p>
-<p>Se puede obtener el mismo resultado con la siguiente instrucción SQL:</p>
+<p>El resultado obtenido es el siguiente:</p>
+<p><img src="images/10000000000000CA000000467C36DE6B.png" width="162" height="56" style="width:4.277cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA000000467C36DE6B.png" /></p>
+<p>Se puede obtener el mismo resultado con la siguiente orden SQL:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="n">TB</span><span class="p">.</span><span class="n">idta</span>
 </code></pre></div>
-<p>El término [inner join] da origen al nombre «inner join» que se le da a este tipo de operación entre dos tablas. Veremos que también existe un «outer join». En un inner join, el orden de las tablas en la consulta no tiene ningún efecto sobre el resultado: <strong>FROM TA inner join TB</strong> es equivalente a <strong>FROM TB inner join TA</strong>.</p>
-<p>El orden SQL anterior incluye en el conjunto de resultados solo aquellas filas de la tabla TA a las que hace referencia al menos una fila de la tabla TB. Por lo tanto, la fila [3, data3] de TA no aparece en el resultado porque no hace referencia a ninguna fila de TB. Es posible que desee todas las filas de TA, independientemente de si hacen referencia a alguna fila de TB. En ese caso, utilice una <strong>unión externa izquierda</strong> entre las dos tablas:</p>
+<p>Del término [inner join] proviene el nombre de «unión interna» que se da a este tipo de operaciones entre dos tablas. Veremos que existe una «unión externa». En una unión interna, el orden de las tablas en la consulta no tiene consecuencias en el resultado: <strong>FROM TA inner join TB</strong> es equivalente a <strong>FROM TB inner join TA</strong>.</p>
+<p>La orden SQL anterior solo incluye en la tabla resultante las filas de la tabla TA a las que hace referencia al menos una fila de la tabla TB. Por lo tanto, la línea de TA [3, data3] no aparece en el resultado, ya que no está referenciada por ninguna línea de TB. Es posible que se deseen todas las filas de TA, independientemente de si están referenciadas o no por una fila de TB. En ese caso, se utiliza una <strong>unión externa</strong> entre las dos tablas:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">left</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span>
 </code></pre></div>
-<p><img src="images/10000000000000CA0000005831DE623C.png" width="162" height="70" style="width:4.277cm;height:1.863cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000005831DE623C.png" /></p>
-<p>Aquí tenemos una <strong>unión externa izquierda</strong>. Para entender el término «FROM TA left outer join TB», imagina una unión con la tabla TA a la izquierda y la tabla TB a la derecha. Todas las filas de la tabla de la izquierda aparecen en el resultado de una unión externa izquierda, incluso aquellas para las que no se cumple la condición de unión. Esta condición de unión no es necesariamente una restricción de clave externa, aunque ese es el caso más común.</p>
+<p><img src="images/10000000000000CA0000005831DE623C.png" width="162" height="70" style="width:4.277cm;height:1.857cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000005831DE623C.png" /></p>
+<p>Aquí tenemos una unión externa izquierda («<strong>left outer join</strong>»). Para entender la expresión «FROM TA left outer join TB», hay que imaginarse una unión con la tabla TA a la izquierda y la tabla TB a la derecha. Todas las filas de la tabla de la izquierda aparecen en el resultado de una unión externa a la izquierda, incluso aquellas para las que no se cumple la relación de unión. Esta relación de unión no es necesariamente una restricción de clave externa, aunque sí es el caso más habitual.</p>
 <p>En el siguiente orden:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">left</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span>
 </code></pre></div>
-<p>la tabla TB se encuentra en el lado «izquierdo» de la unión externa. Por lo tanto, todas las filas de TB aparecerán en el resultado:</p>
+<p>la tabla TB es la que está a la «izquierda» en la unión externa. Por lo tanto, todas las filas de TB aparecerán en el resultado:</p>
 <p><img src="images/10000000000000C9000000461F95A28D.png" width="161" height="56" style="width:4.247cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C9000000461F95A28D.png" /></p>
-<p>A diferencia de una unión interna, en este caso el orden de las tablas sí importa. También existen las uniones externas a la derecha:</p>
+<p>A diferencia de la unión interna, el orden de las tablas sí importa. También existen uniones externas a la derecha:</p>
 <ul>
-  <li>FROM TA LEFT OUTER JOIN TB es equivalente a FROM TB RIGHT OUTER JOIN TA: la tabla TA está a la izquierda
+  <li>FROM TA left outer join TB es equivalente a FROM TB right outer join TA: la tabla TA está a la izquierda
   </li>
-  <li>FROM TB LEFT OUTER JOIN TA es equivalente a FROM TA RIGHT OUTER JOIN TB: la tabla TB está a la izquierda
+  <li>FROM TB left outer join TA es equivalente a FROM TA right outer join TB: la tabla TB está a la izquierda
   </li>
 </ul>
 
-<p>Ahora que comprendemos los conceptos básicos de la consulta simultánea de varias tablas, podemos pasar a consultas de bases de datos más complejas.</p>
+<p>Ahora que ya conocemos los fundamentos del uso simultáneo de varias tablas, podemos abordar operaciones de consulta más complejas en las bases de datos.</p>
 
 
 

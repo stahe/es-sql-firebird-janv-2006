@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -401,10 +403,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#22-documentacion-de-firebird" class="md-nav__link">
+  <a href="#22-la-documenta-e-de-firebird" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2. Documentación de Firebird
+        2.2. La documenta e de Firebird
       
     </span>
   </a>
@@ -412,10 +414,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#23-trabajar-con-el-sgbd-firebird-utilizando-ib-expert" class="md-nav__link">
+  <a href="#23-trabajar-con-sgbd-firebird-gracias-a-ib-expert" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.3. Trabajar con el SGBD Firebird utilizando IB- Expert
+        2.3. Trabajar con SGBD Firebird gracias a IB- Expert
       
     </span>
   </a>
@@ -434,10 +436,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#25-insertar-datos-en-una-tabla" class="md-nav__link">
+  <a href="#25-insercion-de-datos-en-una-tabla" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.5. Insertar datos en una tabla
+        2.5. Inserción de datos en una tabla
       
     </span>
   </a>
@@ -497,14 +499,14 @@
   
   
     <li class="md-nav__item">
-      <a href="expresiones-sql.html" class="md-nav__link">
+      <a href="las-expresiones-del-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Expresiones SQL
+    4. Las expresiones del lenguaje SQL
   
 
     
@@ -551,14 +553,14 @@
   
   
     <li class="md-nav__item">
-      <a href="sql-avanzado.html" class="md-nav__link">
+      <a href="profundizacion-en-el-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. SQL avanzado
+    6. Profundización en el lenguaje SQL
   
 
     
@@ -578,14 +580,14 @@
   
   
     <li class="md-nav__item">
-      <a href="gestion-del-acceso-simultaneo-a-los-datos.html" class="md-nav__link">
+      <a href="gestion-del-acceso-concurrente-a-los-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Gestión del acceso simultáneo a los datos
+    7. Gestión del acceso concurrente a los datos
   
 
     
@@ -605,14 +607,14 @@
   
   
     <li class="md-nav__item">
-      <a href="instalacion-y-uso-de-un-controlador-odbc-para-firebird.html" class="md-nav__link">
+      <a href="instalar-y-utilizar-un-controlador-odbc-para-firebird.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Instalación y uso de un controlador ODBC para [Firebird]
+    8. Instalar y utilizar un controlador ODBC para [Firebird]
   
 
     
@@ -643,161 +645,168 @@
 
 
 <h1 id="2-tutorial-de-firebird">2. <span style="color: #365f91">Tutorial de Firebird</span></h1>
-<p>Antes de abordar los conceptos básicos del lenguaje SQL, mostraremos al lector cómo instalar el SGBD Firebird, así como el cliente gráfico IB-Expert.</p>
+<p>Antes de abordar los fundamentos del lenguaje SQL, presentamos al lector cómo instalar Firebird SGBD, así como el cliente gráfico IB-Expert.</p>
 <h2 id="21-donde-encontrar-firebird">2.1. <span style="color: #4f81bd">¿Dónde encontrar Firebird?</span></h2>
-<p>La página web principal de Firebird<a id="firebird"></a> es [<a href="http://firebird.sourceforge.net/"><u><span style="color: #0563c1">http://firebird.sourceforge.net/</span></u></a>]. La página de descargas ofrece los siguientes enlaces (abril de 2005):</p>
-<p><img src="images/100000000000029C000001F5CFB40258.png" width="467" height="350" style="width:12.363cm;height:9.273cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029C000001F5CFB40258.png" /></p>
-<p>Descargará los siguientes elementos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<p>La página web principal de<span id="firebird" name="firebird" class="odt-bookmark-anchor"></span> Firebird es [http://firebird.sourceforge.net/]. La página de descargas ofrece los siguientes enlaces (abril de 2005):</p>
+<p><img src="images/100000000000029C000001F5CFB40258.png" width="467" height="351" style="width:12.363cm;height:9.278cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029C000001F5CFB40258.png" /></p>
+<p>Se descargarán los siguientes elementos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>firebird-win32
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">el SGBD para Windows</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">el SGBD para Windows</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>firebird-net-provider
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">una biblioteca de clases para aplicaciones .NET que permite acceder al SGBD sin necesidad de utilizar un controlador ODBC.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>controlador ODBC de Firebird
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">una biblioteca de clases para aplicaciones .NET que permite acceder a SGBD sin pasar por un controlador ODBC.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>firebird-ODBC-driver
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">el controlador ODBC de Firebird</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">el controlador ODBC de Firebird</div></td></tr></table>
 
-<p>Instala estos componentes. El SGBD se instala en una carpeta con un contenido similar al siguiente:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000016C000000F954F34DD9.png" width="291" height="199" style="display:inline-block; margin:4px;width:7.694cm;height:5.263cm;" class="odt-zoomable" data-zoom-src="images/100000000000016C000000F954F34DD9.png" /></td></tr></table>
+<p>Instale estos elementos. El SGBD se instala en una carpeta cuyo contenido es similar al siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016C000000F954F34DD9.png" width="291" height="199" style="display:inline-block; margin:4px;width:7.694cm;height:5.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000016C000000F954F34DD9.png" /></td></tr></table>
 
 <p>Los binarios se encuentran en la carpeta [bin]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000980000018EB6B815A2.png" width="106" height="279" style="display:inline-block; margin:4px;width:2.817cm;height:7.377cm;" class="odt-zoomable" data-zoom-src="images/10000000000000980000018EB6B815A2.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000980000018EB6B815A2.png" width="106" height="278" style="display:inline-block; margin:4px;width:2.817cm;height:7.368cm;" class="odt-zoomable" data-zoom-src="images/10000000000000980000018EB6B815A2.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fbguard.exe
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">te permite iniciar/detener el SGBD</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">permite iniciar/detener el SGBD</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>isql.exe
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">cliente de línea de comandos para la gestión de bases de datos</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">cliente de línea que permite gestionar bases de datos</div></td></tr></table>
 
-<p>Tenga en cuenta que, de forma predeterminada, el administrador del SGBD se llama [SYSDBA] y la contraseña es [masterkey]. Se han añadido menús a [Inicio]:</p>
-<p><img src="images/10000000000000B50000005C44F7E193.png" width="181" height="92" style="width:4.782cm;height:2.431cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B50000005C44F7E193.png" /></p>
-<p>La opción [Firebird Guardian] le permite iniciar/detener el SGBD. Tras el inicio, el icono del SGBD permanece en la barra de tareas de Windows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000340000002BBE55685B.png" width="52" height="43" style="display:inline-block; margin:4px;width:1.374cm;height:1.136cm;" class="odt-zoomable" data-zoom-src="images/10000000000000340000002BBE55685B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B1000000517CF578E2.png" width="177" height="81" style="display:inline-block; margin:4px;width:4.676cm;height:2.14cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B1000000517CF578E2.png" /></td></tr></table>
+<p>Cabe señalar que, por defecto, el administrador de SGBD se llama [SYSDBA] y su contraseña es [masterkey]. Se han instalado menús en [Démarrer]:</p>
+<p><img src="images/10000000000000B50000005C44F7E193.png" width="181" height="92" style="width:4.782cm;height:2.427cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B50000005C44F7E193.png" /></p>
+<p>El option [Firebird Guardian] permite iniciar/detener el SGBD. Tras el inicio, el icono del SGBD permanece en la barra de tareas de Windows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000340000002BBE55685B.png" width="52" height="43" style="display:inline-block; margin:4px;width:1.374cm;height:1.132cm;" class="odt-zoomable" data-zoom-src="images/10000000000000340000002BBE55685B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000B1000000517CF578E2.png" width="177" height="81" style="display:inline-block; margin:4px;width:4.676cm;height:2.136cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B1000000517CF578E2.png" /></td></tr></table>
 
-<p>Para crear y gestionar bases de datos Firebird utilizando el cliente de línea de comandos [isql.exe], debe leer la documentación incluida con el producto en la carpeta [doc].</p>
-<p><a id="ibexpert1"></a>
-<a id="docfirebird"></a></p>
-<h2 id="22-documentacion-de-firebird">2.2. <span style="color: #4f81bd"><strong>Documentación de Firebird</strong></span></h2>
-<p>La documentación sobre Firebird y el lenguaje SQL se puede encontrar en el sitio web de Firebird (enero de 2006):</p>
+<p>Para crear y utilizar bases de datos Firebird con el cliente de línea [isql.exe], es necesario leer la documentación incluida con el producto en la carpeta [doc].</p>
+<p><span id="ibexpert1" name="ibexpert1" class="odt-bookmark-anchor"></span>
+<span id="docfirebird" name="docfirebird" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-la-documenta-e-de-firebird">2.2. <span style="color: #4f81bd"><strong>La documenta</strong> <strong>e de Firebird</strong></span></h2>
+<p>La documentación sobre Firebird y sobre el lenguaje SQL se puede encontrar en el sitio web de Firebird (enero de 2006):</p>
 <p><img src="images/100000000000024000000101E38316E1.png" width="461" height="206" style="width:12.188cm;height:5.438cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024000000101E38316E1.png" /></p>
 <p>Hay varios manuales disponibles en inglés:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Guía de inicio rápido de Firebird 1.5
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Firebird 1.5 Quick Start Guide
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">para empezar a utilizar FB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Códigos de error de Firebird 1.5
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">para empezar con FB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Firebird 1.5 Error Codes
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">para entender los códigos de error devueltos por FB</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">para comprender los códigos de error devueltos por FB</div></td></tr></table>
 
-<p>También hay disponibles manuales de formación sobre SQL:</p>
-<p><img src="images/10000000000002B800000109096DAA6C.png" width="487" height="185" style="width:12.889cm;height:4.907cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002B800000109096DAA6C.png" /></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">Guía</span> <span class="n">de</span> <span class="n">definición</span> <span class="n">de</span> <span class="n">datos</span>
+<p>También hay disponibles manuales de formación sobre el lenguaje SQL:</p>
+<p><img src="images/10000000000002B800000109096DAA6C.png" width="487" height="186" style="width:12.889cm;height:4.909cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002B800000109096DAA6C.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Data Definition Guide
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">para aprender a crear tablas, qué tipos de datos hay disponibles, ...</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Referencia del lenguaje
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">para descubrir cómo crear tablas, qué tipos de datos se pueden utilizar, etc.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Language Reference
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">la guía de referencia para aprender SQL con Firebird</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">la guía de referencia para aprender SQL con Firebird</div></td></tr></table>
 
-<p>Una forma rápida de trabajar con Firebird y aprender SQL es utilizar un cliente gráfico. Uno de estos clientes es IB-Expert, que se describe en la siguiente sección.</p>
-<p><a id="ibexpert"></a></p>
-<h2 id="23-trabajar-con-el-sgbd-firebird-utilizando-ib-expert">2.3. <span style="color: #4f81bd"><strong>Trabajar con el SGBD Firebird utilizando IB-</strong> <strong>Expert</strong></span></h2>
-<p>La página web principal de IB-Expert es [<a href="http://www.ibexpert.com/"><u><span style="color: #0563c1">http://www.ibexpert.com/</span></u></a>]. La página de descargas ofrece los siguientes enlaces:</p>
-<p><img src="images/10000000000001D0000001AC51C2A46D.png" width="324" height="299" style="width:8.585cm;height:7.92cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D0000001AC51C2A46D.png" /></p>
-<p>Selecciona la versión gratuita [Personal Edition]. Una vez descargada e instalada, tendrás una carpeta similar a la siguiente:</p>
-<p><img src="images/100000000000017200000145CD603301.png" width="259" height="227" style="width:6.84cm;height:6.008cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017200000145CD603301.png" /></p>
-<p>El archivo ejecutable es [ibexpert.exe]. Normalmente hay un acceso directo disponible en el menú [Inicio]:</p>
-<p><img src="images/10000000000001B200000058D089D858.png" width="304" height="62" style="width:8.038cm;height:1.63cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B200000058D089D858.png" /></p>
+<p>Una forma rápida de trabajar con Firebird y aprender el lenguaje SQL es utilizar un cliente gráfico. Un ejemplo de este tipo de cliente es IB-Expert, que se describe en el siguiente párrafo.</p>
+<p><span id="ibexpert" name="ibexpert" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-trabajar-con-sgbd-firebird-gracias-a-ib-expert">2.3. <span style="color: #4f81bd"><strong>Trabajar con SGBD Firebird gracias a IB-</strong> <strong>Expert</strong></span></h2>
+<p>La página web principal de IB-Expert es [http://www.ibexpert.com/]. La página de descargas ofrece los siguientes enlaces:</p>
+<p><img src="images/10000000000001D0000001AC51C2A46D.png" width="324" height="300" style="width:8.585cm;height:7.927cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D0000001AC51C2A46D.png" /></p>
+<p>Elegiremos la versión gratuita version [Personal Edition]. Una vez descargada e instalada, dispondremos de una carpeta similar a la siguiente:</p>
+<p><img src="images/100000000000017200000145CD603301.png" width="259" height="227" style="width:6.84cm;height:6.013cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017200000145CD603301.png" /></p>
+<p>El ejecutable es [ibexpert.exe]. Normalmente hay un acceso directo disponible en el menú [Démarrer]:</p>
+<p><img src="images/10000000000001B200000058D089D858.png" width="304" height="62" style="width:8.038cm;height:1.628cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B200000058D089D858.png" /></p>
 <p>Una vez iniciado, IBExpert muestra la siguiente ventana:</p>
-<p><img src="images/100000000000011C000000C2791DD7B5.png" width="199" height="136" style="width:5.253cm;height:3.588cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011C000000C2791DD7B5.png" /></p>
-<p>Utilice la opción [<a id="createdatabase"></a> ar base de datos/Crear base de datos] para crear una base de datos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Servidor
+<p><img src="images/100000000000011C000000C2791DD7B5.png" width="199" height="136" style="width:5.253cm;height:3.586cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011C000000C2791DD7B5.png" /></p>
+<p>Utilicemos option [Database/Create Database]<span id="createdatabase" name="createdatabase" class="odt-bookmark-anchor"></span> para crear una base de datos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Server
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">puede ser [local] o [remota]. En este caso, nuestro servidor se encuentra en la misma máquina que [IBExpert]. Por lo tanto, seleccionamos [local]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Base de datos
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">puede ser [local] o [remote]. En este caso, nuestro servidor está en la misma máquina que [IBExpert]. Por lo tanto, elegimos [local]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Database
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Utilice el botón [carpeta] del menú desplegable para seleccionar el archivo de la base de datos. Firebird almacena toda la base de datos en un único archivo. Esta es una de sus ventajas. Puede transferir la base de datos de un ordenador a otro simplemente copiando el archivo. El sufijo [.gdb] se añade automáticamente.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Nombre de usuario
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">utilizar el botón de tipo [dossier] del menú desplegable para designar el archivo de la base de datos. Firebird guarda toda la base de datos en un único archivo. Esta es una de sus ventajas. La base de datos se transfiere de un equipo a otro simplemente copiando el archivo. El sufijo [.gdb] se añade automáticamente.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Username
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>SYSDBA </b>es el administrador predeterminado en las distribuciones actuales de Firebird</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Contraseña
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>SYSDBA </b>es el administrador por defecto de las distribuciones actuales de Firebird</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Password
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>masterkey </b>es la contraseña del administrador SYSDBA en las distribuciones actuales de Firebird</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Dialecto
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>masterkey </b>es la contraseña del administrador SYSDBA de las distribuciones actuales de Firebird</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Dialect
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">El dialecto SQL que se va a utilizar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Registrar base de datos
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">el dialecto SQL que se va a utilizar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Register Database
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Si se marca esta casilla, IBExpert mostrará un enlace a la base de datos una vez que se haya creado</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">si la casilla está marcada, IBExpert mostrará un enlace a la base de datos creada tras haberla creado</div></td></tr></table>
 
-<p>Si, al hacer clic en el botón [Aceptar] para crear la base de datos, aparece la siguiente advertencia:</p>
-<p><img src="images/100000000000016100000081ABF4648E.png" width="247" height="90" style="width:6.537cm;height:2.388cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016100000081ABF4648E.png" /></p>
-<p>significa que no ha iniciado Firebird. Inícielo. Aparecerá una nueva ventana:</p>
-<p><img src="images/10000000000002BF00000122360041C0.png" width="492" height="203" style="width:13.014cm;height:5.369cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BF00000122360041C0.png" /></p>
-<p><a id="dbarticles"></a></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Juego de caracteres
+<p>Si al hacer clic en el botón de creación [OK] aparece el siguiente aviso:</p>
+<p><img src="images/100000000000016100000081ABF4648E.png" width="247" height="90" style="width:6.537cm;height:2.383cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016100000081ABF4648E.png" /></p>
+<p>es que no ha iniciado Firebird. Inícielo. Aparecerá una nueva ventana:</p>
+<p><img src="images/10000000000002BF00000122360041C0.png" width="492" height="203" style="width:13.014cm;height:5.364cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BF00000122360041C0.png" /></p>
+<p><span id="dbarticles" name="dbarticles" class="odt-bookmark-anchor"></span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Charset
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Juego de caracteres que se va a utilizar. Aunque la captura de pantalla anterior no muestra ninguna información, se recomienda seleccionar el juego [ISO-8859-1] de la lista desplegable, ya que permite el uso de caracteres latinos acentuados.</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Familia de caracteres a utilizar. Aunque la captura de pantalla anterior no muestra ninguna información, se recomienda seleccionar en la lista desplegable la familia [ISO-8859-1], que permite utilizar caracteres latinos acentuados.</div></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Versión del servidor
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Server version
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">[IBExpert] es compatible con varios sistemas de gestión de bases de datos (DBMS) derivados de Interbase. Seleccione la versión de Firebird que tenga instalada:</div><img src="images/10000000000001E300000044A1D6FA65.png" width="338" height="48" style="display:inline-block; margin:4px;width:8.934cm;height:1.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E300000044A1D6FA65.png" /></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">[IBExpert] es capaz de gestionar diferentes SGBD derivados de Interbase. Seleccione la version de Firebird que haya instalado:</div><img src="images/10000000000001E300000044A1D6FA65.png" width="338" height="47" style="display:inline-block; margin:4px;width:8.934cm;height:1.252cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E300000044A1D6FA65.png" /></td></tr></table>
 
-<p>Una vez que haya confirmado esta nueva ventana haciendo clic en [Registrar], verá el siguiente resultado:</p>
-<p><img src="images/100000000000013A000000D07E511B2E.png" width="251" height="166" style="width:6.634cm;height:4.394cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013A000000D07E511B2E.png" /></p>
-<p>Para acceder a la base de datos que ha creado, simplemente haga doble clic en su enlace. IBExpert mostrará entonces una vista en árbol que le permitirá acceder a las propiedades de la base de datos:</p>
-<p><img src="images/100000000000013B000000FBEC216B48.png" width="220" height="175" style="width:5.824cm;height:4.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013B000000FBEC216B48.png" /></p>
+<p>Una vez validada esta nueva ventana por [Register], obtenemos el siguiente resultado:</p>
+<p><img src="images/100000000000013A000000D07E511B2E.png" width="251" height="166" style="width:6.634cm;height:4.392cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013A000000D07E511B2E.png" /></p>
+<p>Para acceder a la base de datos creada, basta con hacer doble clic en su enlace. IBExpert muestra entonces un árbol que da acceso a las propiedades de la base de datos:</p>
+<p><img src="images/100000000000013B000000FBEC216B48.png" width="220" height="176" style="width:5.824cm;height:4.646cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013B000000FBEC216B48.png" /></p>
 <h2 id="24-creacion-de-una-tabla-de-datos">2.4. <span style="color: #4f81bd">Creación de una tabla de datos</span></h2>
-<p>Creemos una tabla. Haz clic con el botón derecho del ratón en [Tablas] (véase la ventana anterior) y selecciona la opción [Nueva tabla]. Se abrirá la ventana para definir las propiedades de la tabla:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000025C0000011864B71078.png" width="302" height="140" style="display:inline-block; margin:4px;width:7.99cm;height:3.704cm;" class="odt-zoomable" data-zoom-src="images/100000000000025C0000011864B71078.png" /></td></tr></table>
+<p>Creemos una tabla. Hacemos clic con el botón derecho en [Tables] (véase la ventana anterior) y seleccionamos option [New Table]. Aparece la ventana de definición de las propiedades de la tabla:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000025C0000011864B71078.png" width="302" height="140" style="display:inline-block; margin:4px;width:7.99cm;height:3.704cm;" class="odt-zoomable" data-zoom-src="images/100000000000025C0000011864B71078.png" /></td></tr></table>
 
-<p>Empecemos por nombrar la tabla [ARTÍCULOS] utilizando el campo de entrada [1]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000257000001547586EAE1.png" width="300" height="170" style="display:inline-block; margin:4px;width:7.925cm;height:4.498cm;" class="odt-zoomable" data-zoom-src="images/1000000000000257000001547586EAE1.png" /></td></tr></table>
+<p>Empecemos por asignar el nombre [ARTICLES] a la tabla utilizando el campo de entrada [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000257000001547586EAE1.png" width="300" height="170" style="display:inline-block; margin:4px;width:7.925cm;height:4.498cm;" class="odt-zoomable" data-zoom-src="images/1000000000000257000001547586EAE1.png" /></td></tr></table>
 
-<p>Utiliza el campo de entrada [2] para definir una clave principal [ID]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001DC000000E2D6A28434.png" width="238" height="113" style="display:inline-block; margin:4px;width:6.297cm;height:2.99cm;" class="odt-zoomable" data-zoom-src="images/10000000000001DC000000E2D6A28434.png" /></td></tr></table>
+<p>Utilicemos el campo de entrada [2] para definir una clave primaria [ID]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001DC000000E2D6A28434.png" width="238" height="113" style="display:inline-block; margin:4px;width:6.297cm;height:2.99cm;" class="odt-zoomable" data-zoom-src="images/10000000000001DC000000E2D6A28434.png" /></td></tr></table>
 
-<p>Para convertir un campo en clave principal, haz doble clic en el campo [PK] (Clave principal). Añadamos campos utilizando el botón situado arriba [3]:</p>
-<p><img src="images/1000000000000235000000E89CC75685.png" width="452" height="185" style="width:11.952cm;height:4.907cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000E89CC75685.png" /></p>
-<p>Hasta que no hayamos «compilado» nuestra definición, la tabla no se creará. Utilice el botón [Compilar] situado arriba para finalizar la definición de la tabla. IBExpert prepara las consultas SQL para generar la tabla y solicita confirmación:</p>
-<p><img src="images/10000000000001F000000156BF4EB358.png" width="397" height="273" style="width:10.493cm;height:7.235cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F000000156BF4EB358.png" /></p>
-<p>Curiosamente, IBExpert muestra las consultas SQL que ha ejecutado. Esto le permite aprender tanto el lenguaje SQL como cualquier dialecto SQL propio que pueda utilizarse. El botón [Confirmar] valida la transacción actual, mientras que [Deshacer] la cancela. En este caso, la aceptamos haciendo clic en [Confirmar]. Una vez hecho esto, IBExpert añade la tabla creada a nuestro árbol de bases de datos:</p>
+<p>Un campo se convierte en clave primaria haciendo doble clic en el campo [PK] (Primary Key) del campo. Añadamos campos con el botón situado encima de [3]:</p>
+<p><img src="images/1000000000000235000000E89CC75685.png" width="452" height="185" style="width:11.952cm;height:4.905cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000E89CC75685.png" /></p>
+<p>Mientras no hayamos «compilado» nuestra definición, la tabla no se creará. Utilicemos el botón [Compile] de arriba para finalizar la definición de la tabla. IBExpert prepara las consultas SQL para la generación de la tabla y solicita confirmación:</p>
+<p><img src="images/10000000000001F000000156BF4EB358.png" width="397" height="274" style="width:10.493cm;height:7.239cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F000000156BF4EB358.png" /></p>
+<p>Curiosamente, IBExpert muestra las consultas SQL que ha ejecutado. Esto permite aprender tanto el lenguaje SQL como el dialecto SQL, que podría ser propietario. El botón [Commit] permite validar la transacción en curso, mientras que [Rollback] la cancela. Aquí la aceptamos mediante [Commit]. Una vez hecho esto, IBExpert añade la tabla creada al árbol de nuestra base de datos:</p>
 <p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.851cm;height:4.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
-<p>Al hacer doble clic en la tabla, podemos acceder a sus propiedades:</p>
-<p><img src="images/100000000000024E000000C80B48A012.png" width="413" height="140" style="width:10.929cm;height:3.704cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024E000000C80B48A012.png" /></p>
+<p>Al hacer doble clic en la tabla, se accede a sus propiedades:</p>
+<p><img src="images/100000000000024E000000C80B48A012.png" width="413" height="140" style="width:10.929cm;height:3.697cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024E000000C80B48A012.png" /></p>
 <p>El panel [Constraints] nos permite añadir nuevas restricciones de integridad a la tabla. Abrámoslo:</p>
-<p><img src="images/100000000000029300000059883C8C55.png" width="461" height="62" style="width:12.199cm;height:1.647cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029300000059883C8C55.png" /></p>
-<p>Vemos la restricción de clave principal que hemos creado. Podemos añadir otras restricciones:</p>
+<p><img src="images/100000000000029300000059883C8C55.png" width="461" height="62" style="width:12.199cm;height:1.64cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029300000059883C8C55.png" /></p>
+<p>Encontramos la restricción de clave primaria que hemos creado. Podemos añadir otras restricciones:</p>
 <ul>
-<li>claves externas [Foreign Keys]</li>
-<li>restricciones de integridad de campo [Checks]</li>
-<li>restricciones de unicidad de campo [Uniques]</li>
+  <li>claves externas [Foreign Keys]
+  </li>
+  <li>restricciones de integridad de campos [Checks]
+  </li>
+  <li>restricciones de unicidad de campos [Uniques]
+  </li>
 </ul>
-<p>Especifiquemos que:</p>
+
+<p>Señalemos que:</p>
 <ul>
-<li>los campos [ID, PRECIO, STOCKACTUAL, STOCKMÍNIMO] deben ser &gt;0</li>
-<li>el campo [NAME] debe estar lleno y ser único</li>
+  <li>los campos [ID, PRIX, STOCKACTUEL, STOKMINIMUM] deben ser &gt;0
+  </li>
+  <li>El campo [NOM] debe estar rellenado y ser único
+  </li>
 </ul>
-<p>Abra el panel [Comprobaciones] y haga clic con el botón derecho en el área de definición de restricciones para añadir una nueva restricción:</p>
-<p><img src="images/1000000000000160000000A5AD45096D.png" width="246" height="115" style="width:6.514cm;height:3.053cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000160000000A5AD45096D.png" /></p>
+
+<p>Abramos el panel [Checks] y hagamos clic con el botón derecho en su área de definición de restricciones para añadir una nueva restricción:</p>
+<p><img src="images/1000000000000160000000A5AD45096D.png" width="246" height="115" style="width:6.514cm;height:3.055cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000160000000A5AD45096D.png" /></p>
 <p>Definamos las restricciones deseadas:</p>
 <p><img src="images/10000000000000F6000000CC296F6CC5.png" width="197" height="163" style="width:5.207cm;height:4.318cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000CC296F6CC5.png" /></p>
-<p>Observe que la restricción [NAME&lt;&gt;&#x27;&#x27;] utiliza dos comillas simples, no comillas dobles. Compile estas restricciones utilizando el botón [Compilar] situado arriba:</p>
-<p><img src="images/10000000000001EB000000E85058E006.png" width="343" height="162" style="width:9.084cm;height:4.292cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EB000000E85058E006.png" /></p>
-<p>Una vez más, IBExpert demuestra su facilidad de uso mostrando las consultas SQL que ha ejecutado. Pasemos ahora al panel [Constraints/Unique] para especificar que el nombre debe ser único. Esto significa que el mismo nombre no puede aparecer dos veces en la tabla.</p>
-<p><img src="images/10000000000001C3000000B94989C09B.png" width="315" height="129" style="width:8.341cm;height:3.42cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000B94989C09B.png" /></p>
+<p>Cabe señalar que la restricción [NOM&lt;&gt;&#x27;&#x27;] utiliza dos apóstrofos y no comillas. Compilemos estas restricciones con el botón [Compile] de arriba:</p>
+<p><img src="images/10000000000001EB000000E85058E006.png" width="343" height="162" style="width:9.084cm;height:4.295cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EB000000E85058E006.png" /></p>
+<p>Una vez más, IBExpert demuestra su carácter didáctico al indicar las consultas SQL que ha ejecutado. Pasemos ahora al panel [Constraints/Uniques] para indicar que el nombre debe ser único. Esto significa que no puede haber dos nombres iguales en la tabla.</p>
+<p><img src="images/10000000000001C3000000B94989C09B.png" width="315" height="130" style="width:8.341cm;height:3.429cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000B94989C09B.png" /></p>
 <p>Definamos la restricción:</p>
-<p><img src="images/100000000000018B0000008A85D0443A.png" width="276" height="96" style="width:7.306cm;height:2.552cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018B0000008A85D0443A.png" /></p>
-<p>A continuación, compilémosla. Una vez hecho esto, abra el panel [DDL] (Lenguaje de definición de datos) de la tabla [ARTICLES]: </p>
-<p><img src="images/1000000000000235000000587021FF84.png" width="452" height="70" style="width:11.952cm;height:1.863cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000587021FF84.png" /></p>
-<p>Este panel muestra el código SQL para generar la tabla con todas sus restricciones. Puedes guardar este código en un script para ejecutarlo más tarde:</p>
+<p><img src="images/100000000000018B0000008A85D0443A.png" width="276" height="97" style="width:7.306cm;height:2.554cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018B0000008A85D0443A.png" /></p>
+<p>A continuación, compilémosla. Una vez hecho esto, abramos el panel [DDL] (Data Definition Language) de la tabla [ARTICLES]: </p>
+<p><img src="images/1000000000000235000000587021FF84.png" width="452" height="70" style="width:11.952cm;height:1.852cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000587021FF84.png" /></p>
+<p>Este proporciona el código SQL para generar la tabla con todas sus restricciones. Podemos guardar este código en un script para volver a ejecutarlo más adelante:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">SQL</span><span class="w"> </span><span class="n">DIALECT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">NAMES</span><span class="w"> </span><span class="k">NONE</span><span class="p">;</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="p">(</span>
@@ -815,122 +824,121 @@
 <a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">UNQ_NOM</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">NOM</span><span class="p">);</span>
 <a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_ARTICLES</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">);</span>
 </code></pre></div>
-<h2 id="25-insertar-datos-en-una-tabla">2.5. <span style="color: #4f81bd">Insertar datos en una tabla</span></h2>
-<p>Ahora es el momento de introducir datos en la tabla [ARTICLES]. Para ello, utilice su panel [Datos]:</p>
-<p><img src="images/10000000000001CC0000009C5D747458.png" width="318" height="108" style="width:8.401cm;height:2.849cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CC0000009C5D747458.png" /></p>
-<p>Los datos se introducen haciendo doble clic en los campos de entrada de cada fila de la tabla. Se añade una nueva fila con el botón [+] y se elimina una fila con el botón [-]. Estas operaciones se realizan dentro de una transacción que se confirma con el botón [Confirmar transacción] (véase más arriba). Sin esta confirmación, los datos se perderán.</p>
-<p><a id="editeursql"></a></p>
-<h2 id="26-el-editor-sql-de-ib-expert">2.6. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">El editor SQL de [IB-Expert]</span></strong></span></h2>
+<h2 id="25-insercion-de-datos-en-una-tabla">2.5. <span style="color: #4f81bd">Inserción de datos en una tabla</span></h2>
+<p>Ahora es el momento de introducir datos en la tabla [ARTICLES]. Para ello, utilicemos su panel [Data]:</p>
+<p><img src="images/10000000000001CC0000009C5D747458.png" width="318" height="112" style="width:8.401cm;height:2.97cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CC0000009C5D747458.png" /></p>
+<p>Los datos se introducen haciendo doble clic en los campos de entrada de cada fila de la tabla. Se añade una nueva línea con el botón [+] y se elimina una línea con el botón [-]. Estas operaciones se realizan en una transacción que se valida con el botón [Commit Transaction] (véase más arriba). Sin esta validación, los datos se perderán.</p>
+<p><span id="editeursql" name="editeursql" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-el-editor-sql-de-ib-expert">2.6. <span style="color: #4f81bd">El editor SQL de [IB-Expert]</span></h2>
 <p>El lenguaje SQL (Structured Query Language) permite al usuario:</p>
 <ol>
-<li>crear tablas especificando el tipo de datos que almacenarán y las restricciones que deben cumplir los datos</li>
-</ol>
-<ol start="2">
+  <li>crear tablas especificando el tipo de datos que van a almacenar y las restricciones que deben cumplir dichos datos
+  </li>
   <li>insertar datos en ellas
   </li>
-  <li>modificar determinados datos
+  <li>modificar algunos de ellos
   </li>
-  <li>eliminar otros datos
+  <li>eliminar otros
   </li>
-  <li>utilizar los datos para recuperar información
+  <li>explotar su contenido para obtener información
   </li>
   <li>...
   </li>
 </ol>
 
-<p>IBExpert permite a los usuarios realizar las operaciones del 1 al 4 de forma gráfica. Acabamos de verlo. Cuando la base de datos contiene muchas tablas, cada una con cientos de filas, necesitamos información que es difícil de obtener visualmente. Supongamos, por ejemplo, que una tienda en línea tiene miles de clientes al mes. Todas las compras se registran en una base de datos. Al cabo de seis meses, se descubre que el producto «X» es defectuoso. La tienda quiere ponerse en contacto con todos los que lo compraron para que puedan devolver el producto y cambiarlo sin coste alguno. ¿Cómo se pueden encontrar las direcciones de estos compradores?</p>
+<p>IBExpert permite al usuario realizar las operaciones 1 a 4 de forma gráfica. Acabamos de verlo. Cuando la base de datos contiene numerosas tablas, cada una con cientos de filas, se necesita información que es difícil de obtener visualmente. Supongamos, por ejemplo, que una tienda virtual en Internet tiene miles de compradores al mes. Todas las compras se registran en una base de datos. Al cabo de seis meses, se descubre que un producto «X» es defectuoso. Se desea contactar con todas las personas que lo han comprado para que devuelvan el producto y se les ofrezca un cambio gratuito. ¿Cómo encontrar las direcciones de estos compradores?</p>
 <ol>
-  <li>Podríamos revisar manualmente todas las tablas y buscar a estos compradores. Eso llevaría unas cuantas horas.
+  <li>Se pueden consultar visualmente todas las tablas y buscar a esos compradores. Esto llevará unas horas.
   </li>
-  <li>Podemos ejecutar una consulta SQL que nos dará una lista de estas personas en cuestión de segundos
+  <li>Se puede emitir una orden SQL que proporcionará la lista de estas personas en unos segundos
   </li>
 </ol>
 
-<p>SQL resulta útil siempre que </p>
+<p>El lenguaje SQL resulta útil siempre </p>
 <ul>
-  <li>la cantidad de datos en las tablas es grande
+  <li>la cantidad de datos en las tablas es importante
   </li>
-  <li>hay muchas tablas vinculadas entre sí
+  <li>cuando hay muchas tablas relacionadas entre sí
   </li>
-  <li>la información que se va a recuperar está repartida en varias tablas
+  <li>la información que se desea obtener está repartida en varias tablas
   </li>
   <li>...
   </li>
 </ul>
 
-<p>A continuación, presentaremos el Editor SQL de IBExpert. Se puede acceder a él a través de la opción [Herramientas/Editor SQL] o pulsando [F12]:</p>
-<p><img src="images/10000000000001BD0000005547C3D716.png" width="356" height="68" style="width:9.414cm;height:1.797cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BD0000005547C3D716.png" /></p>
-<p>Esto le da acceso a un editor avanzado de consultas SQL donde puede ejecutar consultas. Escribamos una consulta:</p>
-<p><img src="images/10000000000001A40000007268367E9D.png" width="313" height="85" style="width:8.274cm;height:2.245cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A40000007268367E9D.png" /></p>
-<p>Ejecute la consulta SQL utilizando el botón [Ejecutar] situado arriba. Obtendrá el siguiente resultado:</p>
-<p><img src="images/100000000000017300000062A2B8745F.png" width="296" height="78" style="width:7.844cm;height:2.073cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017300000062A2B8745F.png" /></p>
-<p>Arriba, la pestaña [Resultados] muestra la tabla de resultados de la instrucción SQL [Select]. Para emitir un nuevo comando SQL, simplemente vuelve a la pestaña [Editar]. A continuación, verás la instrucción SQL que se ha ejecutado.</p>
+<p>A continuación presentamos el editor SQL de IBExpert. Se puede acceder a él a través de option, [Tools/SQL Editor] o [F12]:</p>
+<p><img src="images/10000000000001BD0000005547C3D716.png" width="356" height="68" style="width:9.414cm;height:1.794cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BD0000005547C3D716.png" /></p>
+<p>De este modo, se accede a un editor de consultas SQL avanzado con el que se pueden realizar consultas. Escribamos una consulta:</p>
+<p><img src="images/10000000000001A40000007268367E9D.png" width="313" height="82" style="width:8.274cm;height:2.166cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A40000007268367E9D.png" /></p>
+<p>Ejecutamos la consulta SQL con el botón [Execute] de arriba. Obtenemos el siguiente resultado:</p>
+<p><img src="images/100000000000017300000062A2B8745F.png" width="296" height="78" style="width:7.844cm;height:2.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017300000062A2B8745F.png" /></p>
+<p>Arriba, la pestaña [Results] muestra la tabla de resultados de la orden SQL [Select]. Para emitir una nueva orden SQL, basta con volver a la pestaña [Edit]. Entonces se encuentra la orden SQL que se ha ejecutado.</p>
 <p><img src="images/100000000000018300000031CA59D8D9.png" width="309" height="39" style="width:8.184cm;height:1.035cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018300000031CA59D8D9.png" /></p>
-<p>Hay varios botones útiles en la barra de herramientas:</p>
+<p>Varios botones de la barra de herramientas resultan útiles:</p>
 <ul>
-  <li>El botón [Nueva consulta] le permite pasar a una nueva consulta SQL:
+  <li>el botón [New Query] permite pasar a una nueva consulta SQL:
   </li>
 </ul>
 
 <p><img src="images/100000000000029F0000005C9684C2EA.png" width="537" height="74" style="width:14.196cm;height:1.946cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029F0000005C9684C2EA.png" /></p>
-<p>Esto abre una página de edición en blanco:</p>
-<p><img src="images/10000000000001D2000000602D426AED.png" width="372" height="77" style="width:9.855cm;height:2.03cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D2000000602D426AED.png" /></p>
-<p>A continuación, puede escribir una nueva instrucción SQL:</p>
-<p><img src="images/10000000000001FD00000062A7B296AF.png" width="407" height="78" style="width:10.767cm;height:2.073cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD00000062A7B296AF.png" /></p>
+<p>A continuación, se obtiene una página de edición en blanco:</p>
+<p><img src="images/10000000000001D2000000602D426AED.png" width="372" height="77" style="width:9.855cm;height:2.025cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D2000000602D426AED.png" /></p>
+<p>A continuación, se puede introducir una nueva orden SQL:</p>
+<p><img src="images/10000000000001FD00000062A7B296AF.png" width="407" height="78" style="width:10.767cm;height:2.066cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD00000062A7B296AF.png" /></p>
 <p>y ejecutarla:</p>
-<p><img src="images/1000000000000155000000917F327163.png" width="273" height="116" style="width:7.216cm;height:3.067cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000155000000917F327163.png" /></p>
-<p>Volvamos a la pestaña [Editar]. Las distintas sentencias SQL ejecutadas se almacenan en [IB-xpert]. El botón [Consulta anterior] le permite volver a una sentencia SQL ejecutada anteriormente:</p>
-<p><img src="images/100000000000026D00000061DEA33AFC.png" width="496" height="78" style="width:13.134cm;height:2.051cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000026D00000061DEA33AFC.png" /></p>
-<p>A continuación, se le redirigirá a la consulta anterior:</p>
-<p><img src="images/10000000000001E60000006B452EDD3F.png" width="389" height="86" style="width:10.289cm;height:2.265cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E60000006B452EDD3F.png" /></p>
-<p>El botón [Consulta siguiente] le permite pasar a la siguiente instrucción SQL:</p>
-<p><img src="images/100000000000029F00000065D5ED7FF5.png" width="537" height="81" style="width:14.196cm;height:2.138cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029F00000065D5ED7FF5.png" /></p>
-<p>A continuación, verá la siguiente instrucción SQL en la lista de instrucciones SQL almacenadas:</p>
+<p><img src="images/1000000000000155000000917F327163.png" width="273" height="116" style="width:7.216cm;height:3.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000155000000917F327163.png" /></p>
+<p>Volvamos a la pestaña [Edit]. Las diferentes órdenes SQL emitidas se memorizan mediante [IB-xpert]. El botón [Previous Query] permite volver a una orden SQL emitida anteriormente:</p>
+<p><img src="images/100000000000026D00000061DEA33AFC.png" width="496" height="77" style="width:13.134cm;height:2.046cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000026D00000061DEA33AFC.png" /></p>
+<p>Se vuelve entonces a la solicitud anterior:</p>
+<p><img src="images/10000000000001E60000006B452EDD3F.png" width="389" height="85" style="width:10.289cm;height:2.258cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E60000006B452EDD3F.png" /></p>
+<p>El botón [Next Query] permite, por su parte, pasar a la orden SQL siguiente:</p>
+<p><img src="images/100000000000029F00000065D5ED7FF5.png" width="537" height="81" style="width:14.196cm;height:2.136cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029F00000065D5ED7FF5.png" /></p>
+<p>A continuación, encontramos la orden SQL, que sigue en la lista de órdenes SQL memorizadas:</p>
 <p><img src="images/10000000000002A200000063CA8D040D.png" width="539" height="79" style="width:14.265cm;height:2.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002A200000063CA8D040D.png" /></p>
-<p>El botón [Eliminar consulta] te permite eliminar una instrucción SQL de la lista de instrucciones almacenadas:</p>
-<p><img src="images/10000000000002CD000000680FEA2EB7.png" width="574" height="83" style="width:15.175cm;height:2.201cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002CD000000680FEA2EB7.png" /></p>
-<p>El botón [Borrar consulta actual] borra el contenido del editor correspondiente a la consulta SQL mostrada:</p>
-<p><img src="images/100000000000029800000069D9E21A4C.png" width="531" height="84" style="width:14.046cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029800000069D9E21A4C.png" /></p>
-<p>El botón [Confirmar] te permite guardar de forma permanente los cambios realizados en la base de datos:</p>
-<p><img src="images/1000000000000330000000641FC053DE.png" width="571" height="70" style="width:15.106cm;height:1.85cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000330000000641FC053DE.png" /></p>
-<p>El botón [Deshacer] permite deshacer los cambios realizados en la base de datos desde la última vez que se pulsó [Confirmar]. Si no se ha pulsado [Confirmar] desde que se conectó a la base de datos, se desharán los cambios realizados desde esa conexión.</p>
-<p><img src="images/10000000000002310000005FC55916CB.png" width="448" height="76" style="width:11.864cm;height:2.009cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002310000005FC55916CB.png" /></p>
-<p>Veamos un ejemplo. Insertemos una nueva fila en la tabla:</p>
-<p><img src="images/10000000000002E700000035322F0A87.png" width="630" height="45" style="width:16.669cm;height:1.189cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002E700000035322F0A87.png" /></p>
-<p>La instrucción SQL se ejecuta, pero no se muestra nada. No sabemos si la inserción se ha realizado. Para averiguarlo, ejecutemos la siguiente instrucción SQL [Nueva consulta]:</p>
-<p><img src="images/100000000000015700000063216F4977.png" width="274" height="79" style="width:7.255cm;height:2.094cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015700000063216F4977.png" /></p>
-<p>Obtenemos el siguiente resultado:</p>
-<p><img src="images/100000000000018D000000802CABE41B.png" width="317" height="102" style="width:8.396cm;height:2.708cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018D000000802CABE41B.png" /></p>
-<p>Efectivamente, la fila se ha insertado. Examinemos ahora el contenido de la tabla de otra manera. Haz doble clic en la tabla [ARTICLES] en el explorador de bases de datos:</p>
-<p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.849cm;height:4.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
-<p>Obtenemos la siguiente tabla:</p>
+<p>El botón [Delete Query] permite eliminar una orden SQL de la lista de órdenes guardadas:</p>
+<p><img src="images/10000000000002CD000000680FEA2EB7.png" width="574" height="83" style="width:15.175cm;height:2.196cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002CD000000680FEA2EB7.png" /></p>
+<p>El botón [Clear Current Query] permite borrar el contenido del editor para la orden SQL mostrada:</p>
+<p><img src="images/100000000000029800000069D9E21A4C.png" width="531" height="84" style="width:14.046cm;height:2.215cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029800000069D9E21A4C.png" /></p>
+<p>El botón [Commit] permite validar definitivamente los cambios realizados en la base de datos:</p>
+<p><img src="images/1000000000000330000000641FC053DE.png" width="571" height="70" style="width:15.106cm;height:1.847cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000330000000641FC053DE.png" /></p>
+<p>El botón [RollBack] permite deshacer los cambios realizados en la base de datos desde el último [Commit]. Si no se ha realizado ningún [Commit] desde la conexión a la base de datos, se desharán los cambios realizados desde dicha conexión.</p>
+<p><img src="images/10000000000002310000005FC55916CB.png" width="448" height="76" style="width:11.864cm;height:2.006cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002310000005FC55916CB.png" /></p>
+<p>Veamos un ejemplo. Insertemos una nueva línea en la tabla:</p>
+<p><img src="images/10000000000002E700000035322F0A87.png" width="630" height="45" style="width:16.669cm;height:1.184cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002E700000035322F0A87.png" /></p>
+<p>Se ejecuta la orden SQL, pero no se produce ninguna visualización. No sabemos si se ha realizado la inserción. Para averiguarlo, ejecutemos la orden SQL tras [New Query]:</p>
+<p><img src="images/100000000000015700000063216F4977.png" width="274" height="79" style="width:7.255cm;height:2.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015700000063216F4977.png" /></p>
+<p>Se obtiene el siguiente resultado:</p>
+<p><img src="images/100000000000018D000000802CABE41B.png" width="317" height="102" style="width:8.396cm;height:2.706cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018D000000802CABE41B.png" /></p>
+<p>Por lo tanto, la fila se ha insertado correctamente. Examinemos ahora el contenido de la tabla de otra manera. Hagamos doble clic en la tabla [ARTICLES] en el explorador de bases de datos:</p>
+<p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.849cm;height:4.886cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
+<p>Se obtiene la siguiente tabla:</p>
 <p><img src="images/10000000000001FD000000A077F4A88B.png" width="407" height="128" style="width:10.767cm;height:3.385cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000A077F4A88B.png" /></p>
-<p>El botón con la flecha de arriba te permite actualizar la tabla. Tras actualizarla, la tabla de arriba no cambia. Parece que la nueva fila no se ha insertado. Volvamos al editor SQL (F12) y luego confirmemos la instrucción SQL utilizando el botón [Commit]:</p>
-<p><img src="images/10000000000002970000006671498947.png" width="530" height="82" style="width:14.025cm;height:2.157cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002970000006671498947.png" /></p>
-<p>Una vez hecho esto, volvamos a la tabla [ARTICLES]. Podemos ver que no ha cambiado nada, ni siquiera al utilizar el botón [Refresh]:</p>
+<p>El botón con la flecha de arriba permite actualizar la tabla. Tras la actualización, la tabla de arriba no cambia. Da la impresión de que la nueva línea no se ha insertado. Volvamos al editor SQL (F12) y validemos la orden SQL emitida con el botón [Commit]:</p>
+<p><img src="images/10000000000002970000006671498947.png" width="530" height="81" style="width:14.025cm;height:2.155cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002970000006671498947.png" /></p>
+<p>Una vez hecho esto, volvamos a la tabla [ARTICLES]. Podemos observar que nada ha cambiado, incluso utilizando el botón [Refresh]:</p>
 <p><img src="images/10000000000001FD000000A077F4A88B.png" width="407" height="128" style="width:10.767cm;height:3.385cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000A077F4A88B.png" /></p>
-<p>Arriba, abre la pestaña [Fields] y, a continuación, vuelve a la pestaña [Data]. Esta vez, la fila insertada aparece correctamente:</p>
+<p>A continuación, abramos la pestaña [Fields] y volvamos a la pestaña [Data]. Esta vez, la línea insertada aparece correctamente:</p>
 <p><img src="images/10000000000001B9000000814572FAEE.png" width="352" height="103" style="width:9.324cm;height:2.727cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B9000000814572FAEE.png" /></p>
-<p>Cuando comienza la ejecución de las distintas sentencias SQL, el editor abre lo que se denomina una <strong>transacción</strong> en la base de datos. Los cambios realizados por estas sentencias SQL en el editor SQL solo serán visibles mientras permanezcas en el mismo editor SQL (puedes abrir varias instancias). Es como si el editor SQL no estuviera trabajando en la base de datos real, sino en su propia copia. En realidad, no es exactamente así como funciona, pero esta analogía puede ayudarnos a comprender el concepto de transacción. Todos los cambios realizados en la copia durante una transacción solo serán visibles en la base de datos real una vez que se hayan confirmado mediante un [Commit Transaction]. A continuación, la transacción actual finaliza y comienza una nueva transacción.</p>
-<p>Los cambios realizados durante una transacción se pueden deshacer mediante una operación llamada [Rollback]. Probemos el siguiente experimento. Iniciemos una nueva transacción (simplemente [Commit] la transacción actual) con la siguiente instrucción SQL:</p>
-<p><img src="images/10000000000000D400000066029FD8BA.png" width="170" height="82" style="width:4.486cm;height:2.157cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D400000066029FD8BA.png" /></p>
-<p>Ejecutemos este comando, que elimina todas las filas de la tabla [ARTICLES], y luego ejecutemos [New Query] con el siguiente comando SQL:</p>
-<p><img src="images/10000000000001540000004755A4DBBF.png" width="272" height="57" style="width:7.195cm;height:1.503cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001540000004755A4DBBF.png" /></p>
+<p>Cuando comienza la emisión de las diferentes órdenes SQL, el editor abre lo que se denomina una <strong>transacción</strong> en la base de datos. Las modificaciones realizadas por estas órdenes SQL del editor SQL solo serán visibles mientras permanezcamos en el mismo editor SQL (se pueden abrir varios). Todo ocurre como si el editor SQL no trabajara sobre la base real, sino sobre una copia propia. En realidad, no es exactamente así como ocurre, pero esta imagen puede ayudarnos a comprender el concepto de transacción. Todas las modificaciones realizadas en la copia durante una transacción solo serán visibles en la base de datos real cuando hayan sido validadas mediante un [Commit Transaction]. La transacción actual finaliza entonces y comienza una nueva transacción.</p>
+<p>Los cambios realizados durante una transacción pueden anularse mediante una operación denominada [Rollback]. Hagamos el siguiente experimento. Iniciemos una nueva transacción (basta con ejecutar [Commit] en la transacción actual) con la orden SQL siguiente:</p>
+<p><img src="images/10000000000000D400000066029FD8BA.png" width="170" height="81" style="width:4.486cm;height:2.155cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D400000066029FD8BA.png" /></p>
+<p>Ejecutemos esta orden, que elimina todas las líneas de la tabla [ARTICLES], y luego ejecutemos [New Query], la nueva orden SQL siguiente:</p>
+<p><img src="images/10000000000001540000004755A4DBBF.png" width="272" height="57" style="width:7.195cm;height:1.496cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001540000004755A4DBBF.png" /></p>
 <p>Obtenemos el siguiente resultado:</p>
-<p><img src="images/10000000000002240000007C2F998A16.png" width="438" height="99" style="width:11.596cm;height:2.625cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002240000007C2F998A16.png" /></p>
-<p>Se han eliminado todas las filas. Recuerda que esto se ha realizado en una copia de la tabla [ARTICLES]. Para verificarlo, haz doble clic en la tabla [ARTICLES] que aparece a continuación:</p>
+<p><img src="images/10000000000002240000007C2F998A16.png" width="438" height="99" style="width:11.596cm;height:2.616cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002240000007C2F998A16.png" /></p>
+<p>Se han eliminado todas las filas. Recordemos que esto se ha realizado en una copia de la tabla [ARTICLES]. Para comprobarlo, hagamos doble clic en la tabla [ARTICLES] que aparece a continuación:</p>
 <p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.851cm;height:4.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
-<p>y consulte la pestaña [Datos]:</p>
-<p><img src="images/10000000000001A3000000AEDB946E10.png" width="335" height="139" style="width:8.867cm;height:3.681cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A3000000AEDB946E10.png" /></p>
-<p>Aunque utilicemos el botón [Actualizar] o cambiemos a la pestaña [Campos] y luego volvamos a la pestaña [Datos], el contenido anterior permanece sin cambios. Esto ya se ha explicado. Nos encontramos en otra transacción que está trabajando con su propia copia. Ahora volvamos al editor SQL (F12) y utilicemos el botón [RollBack] para deshacer las eliminaciones de filas que se han realizado:</p>
-<p><img src="images/10000000000002AF000000610C034AD3.png" width="549" height="78" style="width:14.534cm;height:2.051cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002AF000000610C034AD3.png" /></p>
-<p>Se nos pide confirmación:</p>
+<p>y veamos la pestaña [Data]:</p>
+<p><img src="images/10000000000001A3000000AEDB946E10.png" width="335" height="139" style="width:8.867cm;height:3.676cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A3000000AEDB946E10.png" /></p>
+<p>Incluso si utilizamos el botón [Refresh] o pasamos a la pestaña [Fields] para volver después a la pestaña [Data], el contenido anterior no cambia. Esto ya se ha explicado. Estamos en otra transacción que trabaja con su propia copia. Ahora volvamos al editor SQL (F12) y utilicemos el botón [RollBack] para deshacer las eliminaciones de líneas que se han realizado:</p>
+<p><img src="images/10000000000002AF000000610C034AD3.png" width="549" height="77" style="width:14.534cm;height:2.046cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002AF000000610C034AD3.png" /></p>
+<p>Se nos solicita confirmación:</p>
 <p><img src="images/10000000000000C5000000886744B44B.png" width="138" height="95" style="width:3.646cm;height:2.517cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C5000000886744B44B.png" /></p>
-<p>Confirmemos. El editor SQL confirma que los cambios se han revertido:</p>
-<p><img src="images/1000000000000151000000A5EBC33000.png" width="269" height="132" style="width:7.126cm;height:3.489cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000151000000A5EBC33000.png" /></p>
-<p>Ejecutemos de nuevo la consulta SQL anterior para verificarlo. Las filas que se habían eliminado ahora han vuelto a aparecer:</p>
-<p><img src="images/100000000000018C0000009F53376765.png" width="317" height="127" style="width:8.378cm;height:3.364cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018C0000009F53376765.png" /></p>
-<p>La operación [Rollback] ha restaurado la copia en la que está trabajando el editor SQL al estado en el que se encontraba al inicio de la transacción.</p>
+<p>Confirmemos. El editor SQL confirma que se han deshecho los cambios:</p>
+<p><img src="images/1000000000000151000000A5EBC33000.png" width="269" height="132" style="width:7.126cm;height:3.485cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000151000000A5EBC33000.png" /></p>
+<p>Volvamos a ejecutar la consulta SQL anterior para comprobarlo. Vemos que las líneas que se habían eliminado han vuelto a aparecer:</p>
+<p><img src="images/100000000000018C0000009F53376765.png" width="317" height="127" style="width:8.378cm;height:3.369cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018C0000009F53376765.png" /></p>
+<p>La operación [Rollback] ha devuelto la copia en la que trabaja el editor SQL al estado en el que se encontraba al inicio de la transacción.</p>
 
 
 

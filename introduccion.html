@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -394,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="expresiones-sql.html" class="md-nav__link">
+      <a href="las-expresiones-del-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Expresiones SQL
+    4. Las expresiones del lenguaje SQL
   
 
     
@@ -448,14 +450,14 @@
   
   
     <li class="md-nav__item">
-      <a href="sql-avanzado.html" class="md-nav__link">
+      <a href="profundizacion-en-el-lenguaje-sql.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. SQL avanzado
+    6. Profundización en el lenguaje SQL
   
 
     
@@ -475,14 +477,14 @@
   
   
     <li class="md-nav__item">
-      <a href="gestion-del-acceso-simultaneo-a-los-datos.html" class="md-nav__link">
+      <a href="gestion-del-acceso-concurrente-a-los-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. Gestión del acceso simultáneo a los datos
+    7. Gestión del acceso concurrente a los datos
   
 
     
@@ -502,14 +504,14 @@
   
   
     <li class="md-nav__item">
-      <a href="instalacion-y-uso-de-un-controlador-odbc-para-firebird.html" class="md-nav__link">
+      <a href="instalar-y-utilizar-un-controlador-odbc-para-firebird.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Instalación y uso de un controlador ODBC para [Firebird]
+    8. Instalar y utilizar un controlador ODBC para [Firebird]
   
 
     
@@ -540,11 +542,12 @@
 
 
 <h1 id="1-introduccion">1. <span style="color: #365f91">Introducción</span></h1>
-<p>El PDF de este documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAOrFDNnSN3SJdfRQihOf6PAZz-myaE1DUc9WmYv9ywF7s?e=EiYt6t">AQUÍ</a>|.</p>
-<p>Este documento se basa en un documento similar escrito en 1991 para Oracle y lo adapta al SGBD Firebird. En 1991, el contenido principal del documento se extrajo de la documentación oficial de Oracle y, en ciertos puntos, de un excelente libro de la época escrito por Christian MAREE y Guy LEDANT: *SQL: Introducción, Programación y Dominio*, publicado por EYROLLES. Que yo sepa, este libro ya no se edita. Los autores han escrito un nuevo libro que aún no he tenido ocasión de leer: *SQL 2: Introducción / Programación*.</p>
-<p>SQL (<em>Structured Query Language</em>) es un lenguaje estándar para crear, mantener y consultar bases de datos relacionales. Es en gran medida independiente del SGBD utilizado. Aunque los ejemplos de este documento se han escrito utilizando el SGBD Firebird, la mayoría de ellos pueden reproducirse con cualquier SGBD relacional. En Windows hay varios SGBD disponibles: productos de código abierto como MySQL, Postgres, Firebird y SQL Server 2005, así como productos comerciales: Access, SQL Server y Oracle. Todos estos SGBD admiten el lenguaje SQL, aunque a veces con variaciones propias, a menudo extensiones del lenguaje SQL estándar.</p>
-<p>Se eligió el SGBD Firebird porque tiene la característica de encapsular una base de datos en un único archivo. Esto resulta muy práctico para que los estudiantes guarden este archivo en una memoria USB y puedan utilizarlo en sus ordenadores personales o en los de su colegio o universidad.</p>
-<p>Este documento está dirigido a principiantes o a quienes deseen refrescar sus conocimientos de SQL. No pretende abarcar el SQL en su totalidad. No se tratan, por ejemplo, conceptos de programación (procedimientos almacenados, programación SQL, API de SQL), ni aquellos relacionados con la administración de SGBD.</p>
+<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAOrFDNnSN3SJdfRQihOf6PAZz-myaE1DUc9WmYv9ywF7s?e=pQAkq1">AQUÍ</a>|.</p>
+<p>Los ejemplos del documento están disponibles |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBn8EOWIXxGQawR8kcEhE8QAb6fjg8OZU9sRB8tHUsXCCk?e=x4Q3BI">AQUÍ</a>|.</p>
+<p>Este documento retoma un documento similar escrito en 1991 para Oracle y lo adapta a SGBD Firebird. En 1991, la esencia del documento procedía de la documentación oficial de ORACLE y, en algunos puntos, de una excelente obra de la época escrita por Christian MAREE y Guy LEDANT: SQL Iniciación, Programación y Dominio, publicado por EYROLLES. Que yo sepa, este libro ya no existe. Los autores han escrito un nuevo libro que no he tenido ocasión de leer: SQL 2 Iniciación / Programación.</p>
+<p>SQL (<em>Structured Query Language</em>) es un lenguaje estándar para la creación, el mantenimiento y la consulta de bases de datos relacionales. Es en gran medida independiente del SGBD utilizado. Aunque los ejemplos de este documento se han escrito utilizando el SGBD Firebird, la mayoría de ellos pueden reproducirse con cualquier SGBD relacional. En Windows, se pueden encontrar diversos SGBD: productos libres como MySQL, Postgres, Firebird, SQL Express 2005 y también productos comerciales: Access, SQL Server, Oracle. Todos estos SGBDR admiten el lenguaje SQL, aunque a veces con variantes propietarias, a menudo extensiones añadidas al lenguaje SQL estándar.</p>
+<p>Se ha elegido SGBD Firebird porque tiene la característica de encapsular una base de datos en un único archivo. Por lo tanto, resulta práctico para los estudiantes guardar este archivo en una memoria USB USB para utilizarlo en su ordenador personal o en los de su escuela o universidad.</p>
+<p>Este documento está dirigido a principiantes o a personas que deseen refrescar sus conocimientos sobre SQL. No pretende abarcar SQL en su totalidad. Por ejemplo, no se abordan los conceptos de programación (procedimientos almacenados, programación SQL, API, SQL) ni los de administración de un SGBD.</p>
 <p>Serge Tahé, enero de 2006</p>
 
 

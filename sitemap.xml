@@ -2,38 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://stahe.github.io/es-sql-firebird-janv-2006/index.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/expresiones-sql.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/gestion-del-acceso-concurrente-a-los-datos.html</loc>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/gestion-del-acceso-simultaneo-a-los-datos.html</loc>
-         <lastmod>2026-05-04</lastmod>
-    </url>
-    <url>
-         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/instalacion-y-uso-de-un-controlador-odbc-para-firebird.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/instalar-y-utilizar-un-controlador-odbc-para-firebird.html</loc>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
          <loc>https://stahe.github.io/es-sql-firebird-janv-2006/introduccion-al-lenguaje-sql.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
          <loc>https://stahe.github.io/es-sql-firebird-janv-2006/introduccion.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <lastmod>2026-06-10</lastmod>
+    </url>
+    <url>
+         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/las-expresiones-del-lenguaje-sql.html</loc>
+         <lastmod>2026-06-10</lastmod>
+    </url>
+    <url>
+         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/profundizacion-en-el-lenguaje-sql.html</loc>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
          <loc>https://stahe.github.io/es-sql-firebird-janv-2006/relaciones-entre-tablas.html</loc>
-         <lastmod>2026-05-04</lastmod>
-    </url>
-    <url>
-         <loc>https://stahe.github.io/es-sql-firebird-janv-2006/sql-avanzado.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <lastmod>2026-06-10</lastmod>
     </url>
     <url>
          <loc>https://stahe.github.io/es-sql-firebird-janv-2006/tutorial-de-firebird.html</loc>
-         <lastmod>2026-05-04</lastmod>
+         <lastmod>2026-06-10</lastmod>
     </url>
 </urlset>
